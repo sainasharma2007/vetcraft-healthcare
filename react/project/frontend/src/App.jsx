@@ -14,8 +14,8 @@ const App = () => {
         <Routes>
           <Route path="/" element={<IntroPage />} />
           <Route path="/products" element={<Home />} />
-          <Route path="/productdetails/:id" element={<ProductDetails />} />
-          <Route path="/description/:id" element={<Description />} />
+          <Route path="/productdetails/:slug" element={<ProductDetails />} />
+          <Route path="/description/:slug" element={<Description />} /> 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </SearchProvider>

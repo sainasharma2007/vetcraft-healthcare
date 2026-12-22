@@ -3,10 +3,12 @@ import Navbar from "../utilities/Navbar";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const Description = () => {
-  const { id } = useParams();
-  const navigate = useNavigate();
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const Description = () => {
+  const { slug } = useParams();
+  const navigate = useNavigate();
+
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -20,7 +22,7 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
   useEffect(() => {
     async function load() {
       try {
-       const res = await axios.get(`${API_URL}/api/products/${id}`);
+        const res = await axios.get(`${API_URL}/api/products/${slug}`);
         setProduct(res.data);
       } catch (err) {
         console.error(err);
@@ -29,7 +31,7 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
       }
     }
     load();
-  }, [id]);
+  }, [slug]);
 
   if (loading) {
     return (
@@ -71,8 +73,8 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
           </ul>
 
           <div className="mt-6 flex gap-3">
-            <button
-              onClick={() => navigate(-1)}
+                        <button
+              onClick={() => navigate(`/productdetails/${product.slug || product._id}`)}
               className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition"
             >
               Back

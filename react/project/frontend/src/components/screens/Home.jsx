@@ -83,9 +83,9 @@ const Home = () => {
       ? p.image
       : `https://placehold.co/400x300?text=${encodeURIComponent(p.title || "Product")}`;
 
-  const handleViewProduct = (productId) => {
+    const handleViewProduct = (product) => {
     sessionStorage.setItem("vetcraft_scrollY", String(window.scrollY));
-    navigate(`/productdetails/${productId}`);
+    navigate(`/productdetails/${product.slug || product._id}`);
   };
 
   if (loading) {
@@ -180,7 +180,7 @@ const Home = () => {
 
               <div className="flex mt-5">
                 <button
-                  onClick={() => handleViewProduct(product._id)}
+                  onClick={() => handleViewProduct(product)}
                   className="w-full py-2 rounded bg-red-600 text-white font-medium hover:bg-red-700 transition"
                 >
                   View Product

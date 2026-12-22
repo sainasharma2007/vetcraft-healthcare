@@ -1,11 +1,9 @@
 ﻿import express from "express";
-import { getAllProducts, getProductById, createProduct } from "../controllers/productController.js";
+import { getAllProducts, getProductBySlug } from "../controllers/productController.js";
 
 const router = express.Router();
 
-// Products are now public - no auth needed
 router.get("/", getAllProducts);
-router.get("/:id", getProductById);
-router.post("/", createProduct);
+router.get("/:slug", getProductBySlug);
 
 export default router;

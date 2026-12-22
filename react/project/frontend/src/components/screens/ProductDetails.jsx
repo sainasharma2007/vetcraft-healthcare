@@ -7,7 +7,7 @@ import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const ProductDetails = () => {
-  const { id } = useParams();
+  const { slug } = useParams();
   const navigate = useNavigate();
   const { setSearchQuery } = useSearch();
 
@@ -25,7 +25,7 @@ const ProductDetails = () => {
   useEffect(() => {
     async function load() {
       try {
-        const res = await axios.get(`${API_URL}/api/products/${id}`);
+        const res = await axios.get(`${API_URL}/api/products/${slug}`);
         setProduct(res.data);
       } catch (err) {
         console.error(err);
@@ -34,7 +34,7 @@ const ProductDetails = () => {
       }
     }
     load();
-  }, [id]);
+  }, [slug]);
 
   if (loading) {
     return (
@@ -64,9 +64,9 @@ const ProductDetails = () => {
     ? product.variants
     : [{ mrp: "", packSize: "" }];
 
-  const goBack = () => {
+   const goBack = () => {
     setSearchQuery("");
-    navigate(-1);
+    navigate("/products");
   };
 
   return (
@@ -107,7 +107,7 @@ const ProductDetails = () => {
 
           <div className="flex gap-3">
             <button
-              onClick={() => navigate(`/description/${product._id}`)}
+              onClick={() => navigate(`/description/${product.slug || product._id}`)}
               className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition"
             >
               View Details
