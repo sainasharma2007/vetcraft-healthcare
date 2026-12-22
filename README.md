@@ -9,8 +9,7 @@
 > India. Dealers, distributors and veterinarians use it to browse the product
 > range, check MRP and pack sizes, and read indications and dosage.
 
-<!-- Add a screenshot: drop an image at docs/screenshot.png and uncomment -->
-<!-- ![VetCraft Healthcare landing page](docs/screenshot.png) -->
+![VetCraft Healthcare landing page](docs/screenshot.png)
 
 ---
 
@@ -141,6 +140,9 @@ doesn't take the API offline.
 
 Built by **[Saina Sharma](https://github.com/sainasharma2007)** — design,
 frontend, API and deployment.
+
+The 2026 redesign and the hardening work described above were done with
+Claude (Anthropic) as a pair-programming assistant.
 
 ---
 
