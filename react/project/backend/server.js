@@ -11,16 +11,6 @@ connectDB();
 const app = express();
 
 const allowedOrigins = [
-  "http://localhost:5173",
-  "https://vet-craft.vercel.app",
-  "https://vetcraft.vercel.app",
-];
-
-if (process.env.FRONTEND_URL) {
-  allowedOrigins.push(process.env.FRONTEND_URL);
-}
-
-const allowedOrigins = [
   "https://vet-craft.vercel.app",
   "https://vetcraft.vercel.app",
 ];
@@ -32,15 +22,17 @@ if (process.env.FRONTEND_URL) {
 // Any localhost port, for local development.
 const isLocalhost = (origin) => /^http:\/\/localhost:\d+$/.test(origin);
 
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || isLocalhost(origin) || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-    callback(new Error("Not allowed by CORS"));
-  },
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || isLocalhost(origin) || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -48,9 +40,13 @@ app.use(express.urlencoded({ extended: true }));
 // app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 
-app.get("/", (req, res) => res.json({ message: "VetCraft Healthcare API is running" }));
+app.get("/", (req, res) =>
+  res.json({ message: "VetCraft Healthcare API is running" })
+);
 
-app.use((req, res) => res.status(404).json({ message: `Route ${req.originalUrl} not found` }));
+app.use((req, res) =>
+  res.status(404).json({ message: `Route ${req.originalUrl} not found` })
+);
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
