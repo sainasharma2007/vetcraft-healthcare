@@ -11,6 +11,8 @@ connectDB();
 const app = express();
 
 const allowedOrigins = [
+  "https://www.vetcraft.in",
+  "https://vetcraft.in",
   "https://vet-craft.vercel.app",
   "https://vetcraft.vercel.app",
 ];

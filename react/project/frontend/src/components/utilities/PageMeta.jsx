@@ -9,7 +9,7 @@ import React from "react";
  * When the custom domain goes live, change SITE_URL below — it's the only
  * place in the frontend that needs it.
  */
-export const SITE_URL = "https://vetcraft.vercel.app";
+export const SITE_URL = "https://www.vetcraft.in";
 
 const DEFAULT_TITLE =
   "VetCraft Healthcare — Veterinary Medicines & Feed Supplements";
