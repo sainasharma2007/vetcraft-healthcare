@@ -20,9 +20,21 @@ if (process.env.FRONTEND_URL) {
   allowedOrigins.push(process.env.FRONTEND_URL);
 }
 
+const allowedOrigins = [
+  "https://vet-craft.vercel.app",
+  "https://vetcraft.vercel.app",
+];
+
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL);
+}
+
+// Any localhost port, for local development.
+const isLocalhost = (origin) => /^http:\/\/localhost:\d+$/.test(origin);
+
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || isLocalhost(origin) || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
     callback(new Error("Not allowed by CORS"));

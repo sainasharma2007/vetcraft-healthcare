@@ -6,6 +6,7 @@ import SiteFooter, { GMAIL_COMPOSE } from "../utilities/SiteFooter";
 import ProductCard from "../utilities/ProductCard";
 import { WheatIcon, CapsuleIcon, CattleMark } from "../utilities/Icons";
 
+import PageMeta from "../utilities/PageMeta";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const SPECIES = ["Cattle", "Buffalo", "Goat", "Sheep"];
@@ -94,8 +95,9 @@ const IntroPage = () => {
     return mix.slice(0, 6);
   })();
 
-  return (
+    return (
     <div className="overflow-hidden bg-bone text-ink">
+      <PageMeta path="/" />
       <SiteNav />
 
       {/* hero */}

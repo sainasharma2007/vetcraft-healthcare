@@ -5,6 +5,7 @@ import SiteNav from "../utilities/SiteNav";
 import SiteFooter, { GMAIL_COMPOSE } from "../utilities/SiteFooter";
 import ProductCard from "../utilities/ProductCard";
 
+import PageMeta from "../utilities/PageMeta";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 /* Lines in the description that start with one of these become labelled
@@ -159,8 +160,18 @@ const ProductDetails = () => {
     "Enquiry about " + product.title
   )}`;
 
-  return (
+    return (
     <div className="flex min-h-screen flex-col bg-bone text-ink">
+      <PageMeta
+        title={product.title}
+        description={
+          product.description && product.description.length
+            ? product.description[0]
+            : `${product.title} — ${product.category} from VetCraft Healthcare.`
+        }
+        path={`/productdetails/${product.slug || product._id}`}
+        image={product.image || "/logo.png"}
+      />
       <SiteNav />
 
       <main className="flex-1">

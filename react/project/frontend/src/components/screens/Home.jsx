@@ -7,6 +7,7 @@ import ProductCard from "../utilities/ProductCard";
 import { SearchIcon } from "../utilities/Icons";
 import { useSearch } from "../../context/SearchContext";
 
+import PageMeta from "../utilities/PageMeta";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const CATEGORIES = ["All", "Animal Feed Supplement", "Medicine"];
@@ -143,8 +144,13 @@ const Home = () => {
     chooseCategory("All");
   };
 
-  return (
+    return (
     <div className="flex min-h-screen flex-col bg-bone text-ink">
+      <PageMeta
+        title={activeCategory === "All" ? "All products" : activeCategory}
+        description={BLURBS[activeCategory] || BLURBS.All}
+        path="/products"
+      />
       <SiteNav />
 
       {/* header */}

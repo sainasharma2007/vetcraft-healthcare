@@ -4,6 +4,7 @@ import axios from "axios";
 import SiteNav from "../utilities/SiteNav";
 import SiteFooter, { GMAIL_COMPOSE } from "../utilities/SiteFooter";
 
+import PageMeta from "../utilities/PageMeta";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 /** Split "Indications: a, b, c" into a label and its value. */
@@ -92,8 +93,18 @@ const Description = () => {
   const variants =
     product.variants && product.variants.length ? product.variants : [];
 
-  return (
+    return (
     <div className="flex min-h-screen flex-col bg-bone text-ink">
+      <PageMeta
+        title={`${product.title} — full details`}
+        description={
+          product.description && product.description.length
+            ? product.description[0]
+            : `Full product information for ${product.title}.`
+        }
+        path={`/description/${product.slug || product._id}`}
+        image={product.image || "/logo.png"}
+      />
       <SiteNav />
 
       <main className="flex-1">
