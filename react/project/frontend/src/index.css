@@ -1,4 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  /* VetCraft brand */
+  --color-ink: #14110f;
+  --color-ink-soft: #1c1816;
+  --color-bone: #faf6f0;
+  --color-bone-dark: #f3ede5;
+  --color-line: #e7dfd5;
+  --color-brand: #cc1111;
+  --color-brand-light: #e24242;
+  --color-brand-dark: #8e0c0c;
+  --color-muted: #7a6f65;
+  --color-muted-soft: #9a9089;
+  --color-muted-dark: #b6aca2;
 
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-sans: "Figtree", system-ui, -apple-system, sans-serif;
+}
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bone);
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
