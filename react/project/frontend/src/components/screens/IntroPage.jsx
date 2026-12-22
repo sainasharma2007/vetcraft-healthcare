@@ -126,7 +126,7 @@ const IntroPage = () => {
             </p>
 
             <h1 className="mt-4 font-display text-[clamp(2.25rem,5vw,4.125rem)] leading-[1.06] font-bold tracking-[-0.5px]">
-              Quality medicine for the animals that{" "}
+              Quality products for the animals that{" "}
               <span className="text-brand-light">feed India</span>.
             </h1>
 
