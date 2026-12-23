@@ -2,7 +2,7 @@
 
 **A production MERN catalogue site for a veterinary pharmaceutical company.**
 
-🔗 **Live:** [vetcraft.vercel.app](https://vetcraft.vercel.app)
+🔗 **Live:** [www.vetcraft.in](https://www.vetcraft.in)
 
 > Built and maintained for VetCraft Healthcare, which supplies veterinary
 > medicines and feed supplements for cattle, buffalo, goats and sheep across
@@ -25,6 +25,10 @@
 - **Search** across product names and categories
 - **Direct enquiry** — opens a pre-addressed email with the product name in the
   subject line
+- **Per-route metadata** — titles, descriptions, canonical and Open Graph tags
+  generated per page, using React 19's native metadata hoisting
+- **Discoverable** — `robots.txt`, a 23-URL `sitemap.xml`, and static Open Graph
+  tags plus JSON-LD for crawlers that don't run JavaScript
 - **Responsive** down to 375px; no horizontal scroll on any page
 
 ---
@@ -36,7 +40,7 @@
 | Frontend | React 19, Vite, Tailwind CSS v4, React Router 7, Axios |
 | Backend | Node.js, Express 4, Mongoose 8 |
 | Database | MongoDB Atlas |
-| Hosting | Vercel (frontend), Render (API) |
+| Hosting | Vercel (frontend, custom domain), Render (API) |
 
 ---
 
@@ -52,11 +56,12 @@ react/project/
 │   ├── addSlugs.js             # One-off migration: generates slugs from titles
 │   └── server.js               # App entry, CORS, error handling
 └── frontend/
-    ├── public/                 # Product images, logo
+    ├── public/                 # Product images, logo, robots.txt, sitemap.xml
     └── src/
         ├── components/
         │   ├── screens/        # IntroPage, Home, ProductDetails, Description
-        │   └── utilities/      # SiteNav, SiteFooter, ProductCard, Icons, ScrollToTopButton
+        │   └── utilities/      # SiteNav, SiteFooter, ProductCard, Icons,
+        │                       # ScrollToTopButton, PageMeta
         ├── context/            # Search state
         └── App.jsx             # Routes
 ```
@@ -116,21 +121,34 @@ shared before the migration still resolve.
 calls `process.exit`. Exiting on failure made the host restart the process in a
 loop, which turned a wrong password into days of silent downtime.
 
+**`www` is the canonical host.** `www.vetcraft.in` is a CNAME, so it follows
+the host's infrastructure automatically; the apex is an A record pinned to an
+IP and 308-redirects to `www`. Canonical tags point at one host only, so search
+engines don't split ranking between them.
+
+**One constant holds the domain.** `SITE_URL` in `PageMeta.jsx` is the only
+place in the frontend that knows the site's address — canonical, Open Graph and
+Twitter URLs on every page derive from it.
+
+**Metadata in two layers.** `PageMeta.jsx` generates per-route tags at runtime
+for Google, which renders JavaScript. `index.html` carries static fallback tags
+and JSON-LD for WhatsApp, LinkedIn and Facebook, which don't.
+
 **Images.** Product photos are resized and re-encoded at build-prep time —
 2.2 MB down to 600 KB, roughly 73% — which matters for buyers on mobile data.
 
 **Deep linking.** A Vercel rewrite serves `index.html` for every path, so
 refreshing or sharing `/products` returns the app instead of a 404.
 
-**CORS accepts a list** rather than a single origin, so adding a custom domain
-doesn't take the API offline.
+**CORS accepts a list** rather than a single origin, plus any `localhost` port
+for development — so adding a custom domain doesn't take the API offline.
 
 ---
 
 ## Roadmap
 
-- [ ] Custom domain (`vetcraft.in`) and per-route meta tags
-- [ ] `sitemap.xml`, `robots.txt`, Google Search Console
+- [x] Custom domain (`www.vetcraft.in`) and per-route meta tags
+- [x] `sitemap.xml`, `robots.txt`, Google Search Console
 - [ ] Admin panel so product copy and photos can be updated without a deploy
 - [ ] Move images to a CDN
 
